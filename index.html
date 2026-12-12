@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Lab Investigations</title>
+
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/ibm-plex-sans-400.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("fonts/ibm-plex-sans-500.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/ibm-plex-sans-600.ttf") format("truetype");
+    }
+
+    :root {
+      color-scheme: light;
+      --bg: #F8F4F1;
+      --surface: #FFFFFF;
+      --surface-2: #EEF0F4;
+      --ink: #17202B;
+      --line: #DCE1E8;
+      --bar: #000000;
+      --bar-ink: #FFFFFF;
+      --blue: #2A67AD;
+      --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --r: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding-bottom: 60px;
+      font-family: var(--body);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Top black bar */
+    .top-bar {
+      width: 100%;
+      height: 52px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bar);
+      color: var(--bar-ink);
+    }
+
+    .top-bar :focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      color: #FFFFFF;
+    }
+
+    .home-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .home-icon {
+      display: block;
+    }
+
+    .logout-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 14px;
+      border: 1px solid #FFFFFF;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    .logout-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--surface-2);
+    }
+
+    /* Logo under the bar, upper left */
+    .logo-row {
+      width: 100%;
+      padding: 16px 20px 0;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .logo-row img {
+      display: block;
+      height: 48px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    /* Left menu and main content */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      align-items: start;
+      gap: 24px;
+      padding: 24px 20px 0;
+    }
+
+    .side-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .side-menu a,
+    .side-menu a:visited,
+    .side-menu a:hover,
+    .side-menu a:active {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    .side-menu a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 0;
+      font-family: var(--body);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .content-panel {
+      width: 100%;
+      min-width: 0;
+      min-height: calc(100vh - 200px);
+      display: flex;
+      flex-direction: column;
+      color: #000000;
+    }
+
+    /* Plain title: no bolding or underline */
+    .page-title {
+      margin: 0 0 28px;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.4;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .investigations-form {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Three rows of ten on wide screens */
+    .investigations-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      column-gap: 16px;
+      row-gap: 28px;
+    }
+
+    .test-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 0;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .test-option input {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: #000000;
+      cursor: pointer;
+    }
+
+    .test-option span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Button at the bottom right of the main area */
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: auto;
+      padding-top: 40px;
+    }
+
+    .create-form-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 1px solid #000000;
+      border-radius: 8px;
+      background: #000000;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .create-form-btn:hover {
+      background: #222222;
+      border-color: #222222;
+    }
+
+    /* Reflow the tests on smaller screens */
+    @media (max-width: 1300px) {
+      .investigations-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .investigations-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .logo-row {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .page-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px 16px 0;
+      }
+
+      .content-panel {
+        min-height: 400px;
+      }
+
+      .investigations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-bar">
+    <a class="home-link" href="index.html" aria-label="Home">
+      <svg
+        class="home-icon"
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill="#FFFFFF"
+          d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z"
+        />
+      </svg>
+    </a>
+
+    <a class="logout-btn" href="index.html">logout</a>
+  </header>
+
+  <div class="logo-row">
+    <img src="logo.png" alt="Logo">
+  </div>
+
+  <div class="page-layout">
+    <nav class="side-menu" aria-label="Clinical menu">
+      <a href="a.html">Clinical Notes</a>
+      <a href="b.html">Lab Investigations</a>
+      <a href="c.html">Radiological Investigations</a>
+      <a href="d.html">Prescriptions</a>
+    </nav>
+
+    <main class="content-panel">
+      <h1 id="lab-title" class="page-title">Lab Investigations</h1>
+
+      <form class="investigations-form" aria-labelledby="lab-title">
+        <div class="investigations-grid">
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="CBC">
+            <span>CBC</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="ESR">
+            <span>ESR</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="PT / INR &amp; aPTT">
+            <span>PT / INR &amp; aPTT</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="D-Dimer">
+            <span>D-Dimer</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="RFT">
+            <span>RFT</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="LFTs">
+            <span>LFTs</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Bone Profile (Ca / PO4)">
+            <span>Bone Profile (Ca / PO4)</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="CRP">
+            <span>CRP</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Uric Acid">
+            <span>Uric Acid</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Serum Mg">
+            <span>Serum Mg</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Lipid Profile">
+            <span>Lipid Profile</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="HbA1c">
+            <span>HbA1c</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Glu">
+            <span>Glu</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="hs-cTn">
+            <span>hs-cTn</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="BNP / NT-proBNP">
+            <span>BNP / NT-proBNP</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="TFTs (TSH / FT4)">
+            <span>TFTs (TSH / FT4)</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Ferritin &amp; Iron Studies">
+            <span>Ferritin &amp; Iron Studies</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Vit B12 &amp; Folate">
+            <span>Vit B12 &amp; Folate</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="25-OH Vit D">
+            <span>25-OH Vit D</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Testosterone">
+            <span>Testosterone</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Morning Cortisol">
+            <span>Morning Cortisol</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Urine Dipstick">
+            <span>Urine Dipstick</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Urine M/C/S">
+            <span>Urine M/C/S</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="uACR">
+            <span>uACR</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Nasopharyngeal PCR">
+            <span>Nasopharyngeal PCR</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Stool M/C/S">
+            <span>Stool M/C/S</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="FIT / FOBT">
+            <span>FIT / FOBT</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="STI NAAT">
+            <span>STI NAAT</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="Hep B IgG">
+            <span>Hep B IgG</span>
+          </label>
+
+          <label class="test-option">
+            <input type="checkbox" name="investigations" value="ANA">
+            <span>ANA</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <!-- Form creation behavior can be added here later. -->
+          <button class="create-form-btn" type="button">create form</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
